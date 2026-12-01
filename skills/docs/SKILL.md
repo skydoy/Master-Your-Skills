@@ -18,13 +18,13 @@ Record only what the code can't say, in the one place a reader looks, and keep i
    | inputs, outputs, errors of a public interface | doc comments or the API spec |
    | what changed for users | the changelog |
 
-   Fits none? It likely needs no doc. Comments restating code, commented-out code and stale TODOs get deleted or done.
-2. **Follow the house style first.** Find existing ADRs, glossaries, docs folders; keep their location, numbering, file type and headings. Two conflicting conventions: say so, don't add a third.
-3. **Write an ADR only if all three hold:** hard to reverse, a future reader would ask "why?", and you rejected real alternatives. A short paragraph is enough: context, decision, reason. Add rejected options only if someone would propose them again. To change an accepted decision, write a new ADR that supersedes it.
-4. **Settle terms while you talk.** When a word is vague or used two ways ("account": customer or login?), propose one name, test it with an edge case, check the code agrees, then add it to the glossary at once: one or two sentences on what it is, words to avoid, related terms in bold. No implementation detail or general programming terms. Separate domains get one glossary each plus a root map.
+   Fits none? It likely needs no doc. Code-restating comments, dead code and stale TODOs go.
+2. **Follow the house style first.** Find existing ADRs, glossaries, docs folders; keep their location, numbering, file type and headings. Two conflicting conventions: say so.
+3. **Write an ADR only if all three hold:** hard to reverse, a future reader would ask "why?", and you rejected real alternatives. One short paragraph: context, decision, reason. Add rejected options only if someone would propose them again. To change an accepted decision, write a new ADR that supersedes it and says why the old approach was dropped; the code, not the ADR, says what the app does.
+4. **Settle terms while you talk.** When a word is vague or used two ways ("account": customer or login?), propose one name, test it with an edge case, check the code agrees, then add it to the glossary at once: one or two sentences on what it is, words to avoid, related terms in bold. No implementation detail. Separate domains get one glossary each plus a root map.
 5. **Update docs in the same change as their code**, so review sees both.
 6. **Check for drift with history, not tone.** Compare the last commit touching the doc with the last commit touching its code (`git log -1 --format=%H -- <path>`, then `git merge-base --is-ancestor`). Code newer means suspect; unordered or shallow history means "can't tell", never "current".
-7. **When editing prose, keep every fact.** Names, numbers, commands and caveats survive. Cut filler, not qualifiers; promise nothing the source doesn't.
+7. **When editing prose, keep every fact.** Names, numbers, commands and caveats survive. Cut filler, not qualifiers.
 
 Small change: steps 1 and 5 only.
 

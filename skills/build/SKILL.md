@@ -15,7 +15,7 @@ Turn a plan into working code one thin slice at a time, so the project is never 
 6. **Commit the slice** with a message that says what behavior now works. Add the progress line in the same step: `Task N: done (abc123..def456, <test command> passed)`.
 7. **Record rulings.** Plan wrong or silent? Pick the smallest choice that meets the spec, continue, and log it: `Ruling: <decision> - <why> - <cost if wrong>`. A deviation without a ruling is a decision hidden from the user.
 8. **Park side findings.** Something outside the slice needs fixing? Add it to a "Noticed, not touched" list; mixed changes hide bugs and block clean reverts.
-9. **Finish.** Run the full suite and build once. Then run the `check-code` skill on the whole branch and fix what it marks must-fix, each fix with a test. Report the rulings and the noticed list to the user.
+9. **Finish.** Run the full suite and build once. Then run the `check-code` skill on the whole branch and fix what it marks must-fix, each fix with a test, in new commits on top. Report the rulings and the noticed list to the user.
 
 Small task (one file, one behavior): skip the progress file and rulings; keep steps 4-6.
 
@@ -23,7 +23,7 @@ Small task (one file, one behavior): skip the progress file and rulings; keep st
 
 - A step is destructive or hard to undo: data migration, deleting user data, force-push, publishing.
 - It touches auth, secrets, payments or permissions in a way the plan doesn't spell out.
-- The plan is so broken that every path forward is a guess.
+- The plan no longer matches the code, and any next step would be a guess.
 - You are on the main branch and nobody said that is fine.
 
 Anything else: decide, log the ruling, continue. Don't ask "shall I go on?" between tasks.
