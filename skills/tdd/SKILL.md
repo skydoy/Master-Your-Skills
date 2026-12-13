@@ -10,11 +10,11 @@ Prove each behavior with a test you watched fail, then make it pass with the lea
 1. **Learn how this repo tests.** Find the framework and two commands: one test file, and the full suite. Copy the style of the nearest existing test.
 2. **Pick the seam.** Test through the public interface a caller uses (a function, an endpoint, a command), never private helpers. For a new module, list the seams and confirm them with the user first.
 3. **Name the break.** Before writing the test, say which wrong production change would turn it red ("returns the old price", "skips the last item"). Can't name one? The test checks nothing.
-4. **Red.** Write one test for one behavior. Expected values are literals you worked out by hand, never computed with the code under test. Run it. It must fail on the assertion, for the reason you named; an import error is not red. Passes at once? It tests existing behavior; rethink it.
+4. **Red.** Write one test for one behavior. Expected values are literals you worked out by hand, never computed with the code under test. Run it. It must fail on the assertion, for the reason you named; an import error is not red. Passes at once? Rethink it.
 5. **Green.** Simplest code that passes; nothing a test doesn't demand yet. Run it.
 6. **Tidy** while green: remove duplication, fix names, rerun.
 7. **Repeat** from step 3, letting each cycle shape the next test.
-8. **Close.** Run the full suite. Then flip one condition in your new code (a `<` to `<=`, drop a `!`), confirm a test goes red, and restore the file. Report any failure by name, even ones you didn't cause.
+8. **Close.** Run the full suite. Then flip one condition in your new code (a `<` to `<=`, drop a `!`), confirm a test goes red, and restore the file. Report any failure by name.
 
 Bug fix: the first test reproduces the reported symptom and must fail before you touch the code.
 
@@ -27,8 +27,9 @@ Bug fix: the first test reproduces the reported symptom and must fail before you
 
 ## Traps
 
-- **Mirror test:** the expected value is computed the way the code computes it, so it can never disagree.
+- **Mirror test:** the test repeats the code's own formula, so both are wrong together.
 - **Mock test:** asserting the mock was called proves the mock exists, not that the feature works.
+- **Made-up mock:** a fake that answers in a way the real service never does. Copy its replies from real output or the docs.
 - **Change detector:** asserting a constant or exact wording; fires on redesign, sleeps through bugs.
 - **All tests first:** a batch of tests written before any code locks in an imagined design.
 - **Sleeps:** wait for the condition, not a fixed delay, or the test goes flaky under load.

@@ -9,15 +9,15 @@ Same task and model, run with and without the skill; hidden tests decide "correc
 <!-- gains:start -->
 | Skill | Task | Runs | Correct (without → with) | Wrote a test | Output tokens |
 |---|---|---|---|---|---|
-| `check-code` | review-cross | 4+4 | 100% → 100% | 0% → 0% | +35% |
-| `check-code` | review-diff | 3+3 | 100% → 100% | 0% → 0% | +33% |
+| `check-code` | review-cross | 7+7 | 100% → 100% | 0% → 0% | +26% |
+| `check-code` | review-diff | 6+6 | 100% → 100% | 0% → 0% | +44% |
 | `debug` | fix-duration | 3+3 | 100% → 100% | 0% → 100% | +90% |
 | `email` | email-reply | 4+4 | 75% → 83% | 0% → 0% | +21% |
 | `lean` | group-by | 3+3 | 100% → 100% | 0% → 0% | +20% |
 | `lean` | json-flag | 3+3 | 100% → 100% | 0% → 0% | +13% |
 | `lean` | lean-reuse | 4+4 | 100% → 100% | 0% → 0% | -10% |
 | `start` | start-export | 4+4 | 25% → 100% | 0% → 0% | +119% |
-| `tdd` | cart-discount | 3+3 | 100% → 100% | 0% → 100% | +290% |
+| `tdd` | cart-discount | 6+6 | 100% → 100% | 0% → 100% | +311% |
 <!-- gains:end -->
 
 ![Benchmark](docs/img/benchmark.png)

@@ -7,14 +7,14 @@ Judge a change like the person paged when it breaks; report only what you can pr
 
 ## Do this
 
-1. **Pin the target.** What the user names (PR, branch, commit, files); else uncommitted changes, else the last commit. Before running anything, check the tree is clean and on that ref, or your evidence describes other code.
+1. **Pin the target.** What the user names (PR, branch, commit, files); else uncommitted changes, else the last commit. Before running anything, check the tree is clean and on that ref.
 2. **Learn the intent.** Read the issue, spec or PR text, to flag what is missing and what was added unasked.
 3. **Read beyond the diff.** Open callers of changed functions (grep all of them when a signature changes), what they call, and their tests. Find the expected load and say what you assumed.
 4. **Test the tests.** Flip one condition the change adds, run the tests, restore from a copy. Still green means a test is missing; name the case.
 5. **Look, in this order:**
-   1. Correct: wrong result, crash, empty/zero/last item, time zones, a broken caller, a fix in one caller while shared code stays wrong.
+   1. Correct: wrong result, crash, empty/zero/last item, one step either side of every limit, time zones, a broken caller, a fix in one caller only.
    2. Safe: unchecked input, injection, secrets in code or logs, missing auth, swallowed errors, data loss.
-   3. Holds under load: check-then-write races, a query per item, lists that only grow, per-process state that must be shared.
+   3. Holds under load: check-then-write races, a query per item, lists that only grow, per-process state meant to be shared.
    4. Tested: parsers, money, security, writes and bug fixes that no test would catch breaking.
    5. Spec and conventions: missing or unrequested behavior, the repo's documented rules.
    6. Lean: unused code, a reinvented helper the repo already ships (give its path), a new package for a handful of lines, an abstraction with a single caller.
